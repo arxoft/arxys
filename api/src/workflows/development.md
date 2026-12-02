@@ -42,6 +42,8 @@ Branch naming: `<root-branch>_<milestone>_<No.>-short-task-name` or `<root-branc
 
 `<No.>` is the task's issue number, zero-padded to 4 digits (#71 → `0071`). Example: issue #71 in milestone `auth` → `main_auth_0071-token-refresh`.
 
+If the branch is cut from a specific commit (any commit of any branch), the commit's 7-character short SHA goes right after the root branch: `<root-branch>-<sha>_<milestone>_<No.>-short-task-name` (standalone: `<root-branch>-<sha>_<No.>-short-task-name`). Example: `main-a1b2c3d_auth_0071-token-refresh`. Branches cut from the current tip of the root branch use the normal name with no SHA.
+
 Suggest a branch name. After human approves, create it locally:
 
 ```bash

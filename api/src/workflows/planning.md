@@ -79,6 +79,8 @@ Pattern:
 
 `<No.>` is the task's issue number, zero-padded to 4 digits (#71 → `0071`). Example: issue #71 in milestone `auth` → `main_auth_0071-token-refresh`.
 
+If the branch will be cut from a specific commit (any commit of any branch), add the commit's 7-character short SHA right after the root branch: `<root-branch>-<sha>_<milestone>_<No.>-short-name`. Example: `main-a1b2c3d_auth_0071-token-refresh`.
+
 ---
 
 ## 5. Move to Up Next

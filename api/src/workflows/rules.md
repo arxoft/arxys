@@ -61,6 +61,7 @@ Created automatically by `POST /v1/github/project/bootstrap`. Apply with `PATCH 
 - **`git add`, `git commit`, `git push`, branch deletion** — seek explicit permission from the human before running any of these. Do not assume permission from context.
 - **Never create branches via any API** — local `git checkout -b` only, after human approval.
 - **Never commit on the root/default branch** — it is sacred. No exceptions.
+- **A branch cut from a specific commit carries that commit in its name.** When a branch is cut from a given commit (any commit of any branch, not just the tip of the root branch), put the commit's 7-character short SHA right after the root branch: `<root-branch>-<sha>_<milestone>_<No.>-short-name`, or `<root-branch>-<sha>_<No.>-short-name` for standalone tasks. Example: `main-a1b2c3d_auth_0071-token-refresh`. Branches cut from the current tip of the root branch use the normal name with no SHA.
 - **Never skip hooks (`--no-verify`)** unless explicitly asked.
 
 ## Working Directory Rule

@@ -170,9 +170,11 @@ fi
 section "PUBLIC (no auth)"
 
 check "rules"                  "$(req "$BASE/v1/rules")"                          "arxys Task Rules"
+check "rules/branch-sha"        "$(req "$BASE/v1/rules")"                          "carries that commit in its name"
 check "workflow/list"          "$(req "$BASE/v1/workflow/list")"                  '"development"'
 check "workflow/development"   "$(req "$BASE/v1/workflow/development")"           "Development Workflow"
 check "workflow/review"        "$(req "$BASE/v1/workflow/review")"                "Review Workflow"
+check "workflow/dev-branch-sha" "$(req "$BASE/v1/workflow/development")"          "<root>-<sha>_<milestone>_<No.>-short-name"
 check "workflow/hotfix"        "$(req "$BASE/v1/workflow/hotfix")"                "Hotfix Workflow"
 check "workflow/deployment"    "$(req "$BASE/v1/workflow/deployment")"            "Deployment Workflow"
 check "workflow/testing"       "$(req "$BASE/v1/workflow/testing")"               "Testing Workflow"

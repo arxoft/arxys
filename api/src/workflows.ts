@@ -128,6 +128,7 @@ Created automatically by \`POST /v1/github/project/bootstrap\`. Apply with \`PAT
 - **\`git add\`, \`git commit\`, \`git push\`, branch deletion** — seek explicit permission from the human before running any of these. Do not assume permission from context.
 - **Never create branches via any API** — local \`git checkout -b\` only, after human approval.
 - **Never commit on the root/default branch** — it is sacred. No exceptions.
+- **A branch cut from a specific commit carries that commit in its name.** When a branch is cut from a given commit (any commit of any branch, not just the tip of the root branch), put the commit's 7-character short SHA right after the root branch: \`<root-branch>-<sha>_<milestone>_<No.>-short-name\`, or \`<root-branch>-<sha>_<No.>-short-name\` for standalone tasks. Example: \`main-a1b2c3d_auth_0071-token-refresh\`. Branches cut from the current tip of the root branch use the normal name with no SHA.
 - **Never skip hooks (\`--no-verify\`)** unless explicitly asked.
 
 ## Working Directory Rule
@@ -280,6 +281,8 @@ PATCH /v1/task/:ref
 \`\`\`
 
 Pattern: \`<root>_<milestone>_<No.>-short-name\` or \`<root>_<No.>-short-name\` for standalone tasks.
+
+If the branch is cut from a specific commit (any commit of any branch), the commit's 7-character short SHA goes right after the root branch: \`<root>-<sha>_<milestone>_<No.>-short-name\` (standalone: \`<root>-<sha>_<No.>-short-name\`). Example: \`main-a1b2c3d_auth_0071-token-refresh\`. Branches cut from the current tip of the root branch use the normal name with no SHA.
 
 \`<No.>\` is the task's issue number, zero-padded to 4 digits (#71 → \`0071\`). Example: issue #71 in milestone \`auth\` → \`main_auth_0071-token-refresh\`.
 
@@ -557,6 +560,8 @@ Cut directly from root branch:
 git checkout <root-branch> && git pull
 git checkout -b <root-branch>_<No.>-hotfix-short-description
 \`\`\`
+
+If cut from a specific commit instead of the current root tip, put that commit's 7-character short SHA right after the root branch: \`<root-branch>-<sha>_<No.>-hotfix-short-description\`.
 
 Confirm name with human first. Set on task:
 
@@ -1078,7 +1083,8 @@ _e.g. GitHub Projects only_
 _e.g. PVT_kwDO..._
 
 ### Branch Naming
-<!-- Default: <root>_<milestone>_<No.>-slug — override here if different -->
+<!-- Default: <root>_<milestone>_<No.>-slug — override here if different. -->
+<!-- Branch cut from a specific commit: <root>-<sha>_<milestone>_<No.>-slug (7-char short SHA right after the root branch) -->
 _Using defaults._
 
 ### Coding Standards

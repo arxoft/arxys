@@ -52,6 +52,8 @@ git pull
 git checkout -b <root-branch>_<No.>-hotfix-short-description
 ```
 
+If the hotfix is cut from a specific commit instead of the current root tip, put that commit's 7-character short SHA right after the root branch: `<root-branch>-<sha>_<No.>-hotfix-short-description`.
+
 Confirm the branch name with the human first. Then set it on the task:
 
 ```http

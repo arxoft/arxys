@@ -154,7 +154,8 @@ _e.g. GitHub Projects only_
 _e.g. PVT_kwDO..._
 
 ### Branch Naming
-<!-- Default: <root>_<milestone>_<No.>-slug — override here if different -->
+<!-- Default: <root>_<milestone>_<No.>-slug — override here if different. -->
+<!-- Branch cut from a specific commit: <root>-<sha>_<milestone>_<No.>-slug (7-char short SHA right after the root branch) -->
 _Using defaults._
 
 ### Coding Standards
